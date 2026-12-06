@@ -1,0 +1,110 @@
+{
+  "CERT_SHA256": "aed323e5ccd53bd60876b1bc9d80915dadda76c13e0148c8e058bb89850630c5",
+  "cert_10_constant_f4_isotropy": {
+    "aniso_K3": "1/384",
+    "aniso_SQ": "-1/16",
+    "aniso_TET": "-1/64",
+    "cF3_at_w_tet_iso": "1/144",
+    "exact_O4_F4_identity": true,
+    "w_tet_F4_isotropic": "1/6"
+  },
+  "cert_1_roots_and_isotropy": {
+    "n_pos_roots": 12,
+    "n_roots": 24,
+    "o4_4th_isotropy": true,
+    "shells": "1:8:6:8:1"
+  },
+  "cert_2_classification_os_rp_triality": {
+    "chair_per_vertex": 144,
+    "k3_per_vertex": 32,
+    "origin_straddling_counts_sym_asym": {
+      "CH": "24 (24 sym, 0 asym) / 48 span-2",
+      "RH": "24 (0 sym, 24 asym) / 48 span-2",
+      "SQ": "6 (6 sym, 0 asym) / 12 span-2",
+      "TET": "0 / 0 span-2"
+    },
+    "rh_per_vertex": 48,
+    "rhombus_O_beta_rp_counterexample_verified": true,
+    "sq_per_vertex": 18,
+    "tet_per_vertex": 72,
+    "tets_per_k3": 3,
+    "tets_per_vertex": 24,
+    "triality_democracy": "96:96:96",
+    "zero_straddling_len4_unique_wf4_orbit": "P_tet"
+  },
+  "cert_3_spherical_bianchi_defect": {
+    "analytic_delta_c_F3_comm": "-1/96",
+    "exact_bianchi_O6": true,
+    "single_tet_defect_exact": "-2304"
+  },
+  "cert_4_su2_all_orbits_and_z4": {
+    "CH": {
+      "c4": "12",
+      "cB4": "0",
+      "cEOM": "-1/48",
+      "cF3_comm": "1/96"
+    },
+    "K3": {
+      "c4": "1",
+      "cB4": "0",
+      "cEOM": "-1/72",
+      "cF3_comm": "1/96"
+    },
+    "RH": {
+      "c4": "6",
+      "cB4": "0",
+      "cEOM": "-1/36",
+      "cF3_comm": "1/48"
+    },
+    "SQ": {
+      "c4": "3",
+      "cB4": "0",
+      "cEOM": "-1/36",
+      "cF3_comm": "1/48"
+    },
+    "TET": {
+      "c4": "3",
+      "cB4": "0",
+      "cEOM": "-1/72",
+      "cF3_comm": "0"
+    },
+    "Z4": {
+      "c4": "1",
+      "cB4": "-1/24",
+      "cEOM": "0",
+      "cF3_comm": "0"
+    },
+    "overdetermined_4config_exact": true
+  },
+  "cert_5_su3_universality": {
+    "SU3_K3_4config_exact": true,
+    "SU3_TET_4config_cF3_zero": true,
+    "SU3_cfg1_L_YM": "193/4"
+  },
+  "cert_6_spatially_varying_magnus": {
+    "K3_cf": "1/96",
+    "TET_cf": "0",
+    "Z4_cb": "-1/24",
+    "magnus_4configs_exact_zero_residual": true
+  },
+  "cert_7_nonabelian_optical_decoupling_2jet": {
+    "K3_Popt_b3_zero": true,
+    "SQ_Popt_b3_zero": true,
+    "TET_Popt_b3_zero": true
+  },
+  "cert_8_exact_propagator_equivalence": {
+    "M0_tet_coeff": "36",
+    "M0_tri_coeff": "12",
+    "exact_all_orders_M_tet_eq_3_M_tri_Qi": true
+  },
+  "cert_9_nogo_and_6link_planar": {
+    "a2_hex_4config_exact": true,
+    "a2_hex_cEOM": "-5/72",
+    "a2_hex_cF3_comm": "5/96",
+    "a2_hex_simple_count_at_0": 96,
+    "rect_1x2_4config_exact": true,
+    "rect_1x2_cEOM": "-5/72",
+    "rect_1x2_cF3_comm": "5/96",
+    "two_cell_zero_locus": "-1/6"
+  }
+}

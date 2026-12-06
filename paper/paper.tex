@@ -1,0 +1,548 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{eso-pic}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\geometry{margin=2.35cm, top=2.45cm, bottom=2.45cm}
+
+\definecolor{airrblue}{HTML}{1D3557}
+\definecolor{airrgreen}{HTML}{0B7A4B}
+\definecolor{airrgray}{HTML}{5A6470}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=airrblue,
+  citecolor=airrgreen,
+  urlcolor=airrblue,
+  pdftitle={The Tetrahedral Petrie 4-Cycle Action on 4D D4 Lattice Yang-Mills: Exact Non-Abelian O(a^2) On-Shell Symanzik Improvement, Unconditional Osterwalder-Schrader Positivity, and the Spherical Bianchi Defect},
+  pdfauthor={Lluis Eriksson}
+}
+
+% Official AIRR.SCIENCE Page-1 vertical margin stamp
+\AddToShipoutPictureBG*{%
+  \AtPageLowerLeft{%
+    \put(22,120){%
+      \rotatebox{90}{%
+        \textcolor{airrgray}{\sffamily\footnotesize
+          AIRR.SCIENCE \textbullet\ Record \texttt{ARR-2026-58SZXJ9RTC8KW88Z} (v1) \textbullet\ 2026-12-06 \textbullet\ Machine-Verified Companion (Lean 4.36.0 + Zero-Float SymPy)}%
+      }%
+    }%
+  }%
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ReTr}{\operatorname{Re}\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Popt}{P_{\mathrm{opt}}}
+\newcommand{\Ptet}{P_{\mathrm{tet}}}
+\newcommand{\LYM}{\mathcal{L}_{\mathrm{YM}}}
+\newcommand{\OB}{O_{B_4}}
+\newcommand{\OEOM}{O_{\mathrm{EOM}}}
+\newcommand{\ODF}{O_{DF^2}}
+\newcommand{\OFc}{O_{F^3}^{\mathrm{comm}}}
+\newcommand{\OFp}{O_{F^3}^{\mathrm{prod}}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\su}{\mathfrak{su}}
+
+\title{\textbf{The Tetrahedral Petrie 4-Cycle Action on 4D $D_4$ Lattice Yang--Mills:\\
+Exact Non-Abelian $O(a^2)$ On-Shell Symanzik Improvement,\\
+Unconditional Osterwalder--Schrader Positivity,\\
+and the Spherical Bianchi Defect}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 6, 2026\\
+\small AIRR.SCIENCE Record: \texttt{ARR-2026-58SZXJ9RTC8KW88Z} (v1)\\
+\small Companion Repository (MIT): \url{https://github.com/lluiseriksson/d4-petrie-ym-symanzik-action}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For over four decades since Celmaster's introduction of four-dimensional $D_4$ (face-centered hypercubic) lattice gauge theory, it has been widely assumed that the fourth-order $O(4)$ rotational isotropy of the $D_4$ root shell automatically renders the minimal $K_3$ triangular plaquette action tree-level $O(a^2)$ Symanzik improved. We overturn this folklore by proving an exact non-Abelian \emph{Positive-Weight $\Tr(F^3)$ No-Go Theorem} and simultaneously exhibiting the unique single-loop cure. Classifying all simple closed root cycles of length $\le 4$ on $D_4$ into five exhaustive $W(F_4) = \mathrm{Aut}(D_4)$ orbits (under the full point-group symmetry of $D_4$, of order $1{,}152$)---$K_3$ triangles ($32/\text{vertex}$), orthogonal squares ($18/\text{vertex}$), $60^\circ$ rhombuses ($48/\text{vertex}$), skew chairs ($144/\text{vertex}$), and \emph{tetrahedral Petrie 4-cycles} $\Ptet$ ($72/\text{vertex}$)---we prove that every non-Petrie $W(F_4)$ orbit (as well as 6-link $1\times 2$ rectangles and $A_2$ hexagons) carries a strictly positive physical on-shell dimension-6 anomaly $c_{F^3}^{\mathrm{comm}} \ge +\tfrac{1}{96} > 0$ (in unit-edge continuum normalization $\LYM = -\tfrac{1}{4}\sum_{\mu,\nu}\Tr(F_{\mu\nu}^2)$), which cannot be removed by field redefinitions. In stark contrast, the single-loop \emph{tetrahedral Petrie 4-cycle action} $\Ptet$---summing over the three equatorial 4-cycles of each regular $D_4$ tetrahedron ($24/\text{vertex}$)---achieves \emph{exact} tree-level non-Abelian on-shell $O(a^2)$ Symanzik improvement ($c_{B_4} = 0$, $c_{F^3}^{\mathrm{comm}} = 0$, leaving only the field-redefinition-removable $c_{\mathrm{EOM}} = -\tfrac{1}{72}$) with strictly positive plaquette weight and \emph{zero} rectangles. We give a three-line universal Lie-group proof valid for every compact gauge group $G$, every faithful unitary representation, and every smooth spatially varying gauge field $A_\mu(x)$: on the 2-sphere boundary $\partial\Delta^3 \cong S^2$ of each regular tetrahedron, the non-Abelian lattice Bianchi identity $W_a W_b W_c = U_{01} W_d U_{01}^{-1}$ generates an exact $O(a^6)$ \emph{spherical Bianchi defect} $\Delta c_{F^3}^{\mathrm{comm}} = -\tfrac{1}{96}$ that identically cancels the $+\tfrac{1}{96}$ anomaly of $K_3$ triangles while preserving exact all-orders Abelian propagator equivalence $M^{\mathrm{tet}}(p) \equiv 3 M^\triangle(p)$ across the entire 4D Brillouin zone (analytically proved doubler-free via lattice cohomology, with optical gap $M_0^{\mathrm{tet}} = 36\,\Popt$). Furthermore, $\Ptet$ is the \emph{unique} simple length-4 $W(F_4)$ orbit in $D_4$ with coordinate span $\max_\mu \Delta x_\mu = 1$ (zero straddling loops across any coordinate hyperplane $x_\mu = 0$), guaranteeing unconditional half-space-local Osterwalder--Schrader site-reflection positivity ($S_{\mathrm{tet}} = S_+ + \Theta_\mu(S_+)$) for all $\beta_{\mathrm{tet}} \ge 0$ and all compact $G$ without cross-term factorization; among the remaining three length-4 $W(F_4)$ orbits, orthogonal squares and skew chairs straddle $x_0 = 0$ only through $\theta_0$-symmetric loops (retaining Seiler positivity for positive couplings), whereas $60^\circ$ rhombuses straddle asymmetrically and violate reflection positivity (proved via an explicit $O(\beta)$ counterexample observable). Meanwhile, exact $O(4)$ 4th-moment isotropy forces complete non-Abelian optical decoupling $\Popt b^{(3)}(x) \equiv 0$ on arbitrary smooth 2-jets. Finally, we map the complete positive $(K_3, \square, \Ptet)$ design space, contrasting the negative-weight off-shell point $w_\square = -\tfrac{1}{6}$ (which violates OS positivity) against the zero-straddling OS-RP, $F^4$-isotropic mixture $K_3 + \tfrac{1}{6}\Ptet$ ($c_{F^3}^{\mathrm{comm}} = \tfrac{1}{144}$). All combinatorial, algebraic, and symbolic claims are independently certified by a standalone kernel-verified Lean~4.36.0 module ($13/13$ theorems, zero \texttt{sorry}, zero \texttt{native\_decide}) and a 10-certificate AST-audited zero-float SymPy/rational verifier covering 4-configuration overdetermined $\SU(2)$ and $\SU(3)$ systems, spatially varying Picard--Dyson Magnus 3-gluon backgrounds, and generic 168-parameter non-Abelian 2-jets.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Summary of Main Results}\label{sec:intro}
+
+On the standard four-dimensional hypercubic lattice $\mathbb{Z}^4$, the Wilson plaquette action~\cite{Wilson1974} achieves unconditional Osterwalder--Schrader (OS) reflection positivity~\cite{OsterwalderSeiler1978,Seiler1982} and exact tree-level cancellation of the non-Abelian dimension-6 operator $\Tr(F_{\mu\nu} F_{\nu\rho} F_{\rho\mu})$~\cite{LuscherWeisz1985a,LuscherWeisz1985b}, but suffers from an $O(a^2)$ rotational symmetry breaking defect $-\tfrac{1}{24} a^2 \sum_{\mu\neq\nu} \Tr((D_\mu F_{\mu\nu})^2)$. Eliminating this hypercubic anisotropy on $\mathbb{Z}^4$ via Symanzik improvement~\cite{Symanzik1983,Weisz1983,LuscherWeisz1985a} requires adding $1\times 2$ rectangular 6-link loops with a \emph{negative} bare coupling ($c_1 = -\tfrac{1}{12} c_0$), which simultaneously breaks simple reflection positivity across single time slices and complicates constructive renormalization-group (RG) bounds~\cite{Balaban1984,Balaban1989,MagnenRivasseauSeneor1993}.
+
+To bypass hypercubic anisotropy without negative couplings, Celmaster~\cite{Celmaster1982,Celmaster1984} and Celmaster--Moriarty~\cite{CelmasterMoriarty1987} proposed formulating 4D lattice Yang--Mills theory on the root lattice $D_4$ (the face-centered hypercubic lattice, dual to the 24-cell honeycomb), whose 24 minimal root vectors form an exact 4th-order $O(4)$ spherical design. Neuberger~\cite{Neuberger1987,Neuberger1990} subsequently analyzed rotational invariance and $F^4$ artifacts on $D_4$. In a companion study~\cite{Eriksson2026Cycle1} (\texttt{ARR-2026-4QXBFER5338X7V5N}), we established the exact $S_3$-triality duality between $K_3$ triangles and orthogonal squares on $D_4$, proved that positive-weight constant-field $F^4$ isotropy occurs at $w_\square = +\tfrac{1}{24}$, and identified the 8 gapped optical link modes inherent to the 12-link-per-site geometry of $D_4$.
+
+A decisive non-Abelian question remained open: \emph{does the fourth-order isotropy of $D_4$ actually yield tree-level on-shell $O(a^2)$ Symanzik improvement for non-Abelian Yang--Mills theory?} On any lattice, the gauge-invariant, parity-even dimension-6 operator basis has dimension three~\cite{LuscherWeisz1985a}:
+\begin{align}\label{eq:dim6-basis}
+\OB &= -\sum_{\mu\neq\nu} \Tr\!\big((D_\mu F_{\mu\nu})^2\big),\qquad
+\OEOM = -\sum_\nu \Tr\!\Big(\big(\sum_\mu D_\mu F_{\mu\nu}\big)^2\Big),\nonumber\\
+\OFc &= -\sum_{\mu,\nu,\rho} \Tr\!\big([F_{\mu\nu}, F_{\nu\rho}] F_{\rho\mu}\big).
+\end{align}
+While $\OEOM$ vanishes on the classical Yang--Mills equations of motion $D_\mu F_{\mu\nu} = 0$ and can be eliminated from all on-shell observables by a local $O(a^2)$ field redefinition $A_\nu \mapsto A_\nu + \alpha a^2 D_\mu F_{\mu\nu}$~\cite{LuscherWeisz1985a}, \emph{both} $\OB$ (rotational breaking) and $\OFc = 2\,\OFp$ (the physical triple-field-strength operator) are genuinely physical on-shell $O(a^2)$ artifacts. On $\mathbb{Z}^4$, L\"uscher and Weisz showed that planar squares have $c_{F^3} = 0$ identically; by contrast, $K_3$ triangles on $D_4$ have $60^\circ$ interior angles, and we prove below that this non-orthogonal geometry induces a \emph{strictly positive} non-Abelian $\OFc$ anomaly!
+
+The main contributions of this paper are five exact theorems:
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.35em]
+\item \textbf{Exhaustive Length-$\le 4$ Classification and Positive-Weight $\Tr(F^3)$ No-Go (Theorem~\ref{thm:classification-nogo}).} Every simple closed root cycle of length $\le 4$ on 4D $D_4$ belongs to exactly one of five $W(F_4) = \mathrm{Aut}(D_4)$ orbits (under the full lattice automorphism group of order $1{,}152$): $K_3$ triangles ($32/\text{site}$), orthogonal squares ($18/\text{site}$), $60^\circ$ rhombuses ($48/\text{site}$), skew chairs ($144/\text{site}$), and \emph{tetrahedral Petrie 4-cycles} $\Ptet$ ($72/\text{site}$). Every non-Petrie $W(F_4)$ orbit---and also the length-6 planar $1\times 2$ rectangles and $A_2$ hexagons ($16/\text{site}$)---carries $c_{F^3}^{\mathrm{comm}} \ge +\tfrac{1}{96} > 0$ at unit edge length $a=1$. Hence \emph{no positive-weight $W(F_4)$-invariant combination of planar loops or skew chairs on $D_4$ achieves tree-level non-Abelian on-shell $O(a^2)$ improvement}.
+
+\item \textbf{The Tetrahedral Petrie 4-Cycle Action and the Spherical Bianchi Defect (Theorem~\ref{thm:petrie-bianchi}).} Summing the standard Wilson trace $\ReTr(I - P_\gamma)$ with strictly positive coupling over the $72/\text{site}$ tetrahedral Petrie 4-cycles ($3$ equatorial Hamiltonian 4-cycles per regular $D_4$ tetrahedron) yields exact tree-level non-Abelian on-shell $O(a^2)$ Symanzik improvement:
+\begin{equation}\label{eq:petrie-symanzik}
+c_{B_4}(\Ptet) = 0,\qquad c_{\mathrm{EOM}}(\Ptet) = -\frac{1}{72},\qquad c_{F^3}^{\mathrm{comm}}(\Ptet) = 0,
+\end{equation}
+universally for \emph{every} compact Lie group $G$, \emph{every} faithful unitary representation, and \emph{every} smooth spatially varying gauge field $A_\mu(x)$. The proof reduces to a three-line identity on the boundary $S^2 \cong \partial\Delta^3$ of each regular tetrahedron: $W_a W_b W_c = U_{01} W_d U_{01}^{-1}$ produces an exact $O(a^6)$ \emph{spherical Bianchi defect} $\Delta c_{F^3}^{\mathrm{comm}} = -\tfrac{1}{96}$ that identically cancels the $+\tfrac{1}{96}$ anomaly of $K_3$ triangles.
+
+\item \textbf{Uniqueness of Zero-Straddling OS Site-Reflection Positivity (Theorem~\ref{thm:os-rp}).} Among all four simple length-4 $W(F_4)$ orbits on $D_4$, $\Ptet$ is the \emph{unique} orbit satisfying $\max_\mu \Delta x_\mu = 1$ across all four coordinate axes. Consequently, zero Petrie loops straddle any coordinate reflection hyperplane $x_\mu = 0$, guaranteeing purely half-space-local Osterwalder--Schrader site-reflection positivity ($S_{\mathrm{tet}} = S_+ + \Theta_\mu(S_+)$, zero cross-terms) for all $\beta_{\mathrm{tet}} \ge 0$ and all compact $G$. All three other length-4 $W(F_4)$ orbits contain straddling loops with $\Delta x_\mu = 2$: among distinct unoriented loops incident to the origin, orthogonal squares ($6$ strictly straddling $\{x_0=0\}$ out of $12$ with $\Delta x_0 = 2$) and skew chairs ($24$ straddling out of $48$ with $\Delta x_0 = 2$) straddle only via $\theta_\mu$-symmetric loops (retaining Osterwalder--Seiler positivity for non-negative couplings~\cite{Eriksson2026Cycle1}), whereas $60^\circ$ rhombuses ($24$ straddling out of $48$ with $\Delta x_0 = 2$) are $\theta_\mu$-asymmetric and provably violate site-reflection positivity at $O(\beta)$.
+
+\item \textbf{Exact All-Orders Abelian Equivalence and Non-Abelian Optical Decoupling (Theorem~\ref{thm:propagator-optical}).} Because every $K_3$ triangle belongs to exactly $3$ regular tetrahedra and $(a+b)^2+(b+c)^2+(c+a)^2 \equiv a^2+b^2+c^2+(a+b+c)^2$, the Abelian $12\times 12$ quadratic operator satisfies $M^{\mathrm{tet}}(p) \equiv 3\,M^\triangle(p)$ \emph{identically to all orders in momentum $p$} across the 4D Brillouin zone (zero doublers, zero ghosts, exact scalar optical mass $M_0^{\mathrm{tet}} = 36\,\Popt$). Moreover, gauge covariance, antisymmetry of $F_{\beta\gamma}$, and exact 4th-order $O(4)$ isotropy force complete non-Abelian optical decoupling $\Popt b^{(3)}(x) \equiv 0$ on arbitrary smooth spatially varying gauge fields, eliminating all optical Schur-complement back-reaction through $O(a^6)$.
+
+\item \textbf{Action Design Space: Off-Shell Negative Locus vs.\ OS-RP $F^4$-Isotropic Mixture (Theorem~\ref{thm:design-space}).} In the planar two-cell family $K_3 + w_\square \square$, both $c_{F^3}^{\mathrm{comm}}$ and $c_{\mathrm{EOM}}$ vanish simultaneously at the negative-weight, ghost-free (but non-OS-RP) off-shell point $w_\square = -\tfrac{1}{6}$. In the unconditionally OS-RP family $K_3 + w_{\mathrm{tet}} \Ptet$ ($w_{\mathrm{tet}} \ge 0$), constant-field $F^4$ isotropy occurs at $w_{\mathrm{tet}}^* = +\tfrac{1}{6}$, strictly reducing $c_{F^3}^{\mathrm{comm}}$ from $\tfrac{1}{96}$ to $\tfrac{1}{144}$, while the pure $\Ptet$ limit ($w_{\mathrm{tet}}\to\infty$) uniquely attains $c_{F^3}^{\mathrm{comm}} = 0$.
+\end{enumerate}
+
+\section{Conventions, Symanzik Basis, and On-Shell Redundancy}\label{sec:conventions}
+
+Let $G$ be a compact Lie group represented faithfully by unitary $N\times N$ matrices, with anti-Hermitian Lie algebra $\mathfrak{g} \subset \mathfrak{u}(N)$ endowed with the positive-definite invariant inner product $\langle X, Y \rangle \coloneqq -\Tr(X Y)$. For a smooth continuum gauge potential $A_\mu : \mathbb{R}^4 \to \mathfrak{g}$, we define the field strength and covariant derivative in standard anti-Hermitian convention:
+\begin{equation}
+F_{\mu\nu} \coloneqq \partial_\mu A_\nu - \partial_\nu A_\mu + [A_\mu, A_\nu],\qquad
+D_\rho F_{\mu\nu} \coloneqq \partial_\rho F_{\mu\nu} + [A_\rho, F_{\mu\nu}].
+\end{equation}
+The continuum Yang--Mills Lagrangian density is
+\begin{equation}
+\LYM \coloneqq -\frac{1}{4}\sum_{\mu,\nu=0}^3 \Tr(F_{\mu\nu}^2) = \frac{1}{4}\sum_{\mu,\nu=0}^3 \|F_{\mu\nu}\|^2 \ge 0.
+\end{equation}
+Alongside $\OB$, $\OEOM$, and $\OFc$ in~\eqref{eq:dim6-basis}, we define the isotropic derivative invariant and cyclic trace product
+\begin{equation}
+\ODF \coloneqq -\frac{1}{2}\sum_{\rho,\mu,\nu} \Tr\!\big((D_\rho F_{\mu\nu})^2\big),\qquad
+\OFp \coloneqq -\sum_{\mu,\nu,\rho} \Tr(F_{\mu\nu} F_{\nu\rho} F_{\rho\mu}).
+\end{equation}
+
+\begin{lemma}[Exact Continuum Dimension-6 Identities and On-Shell Redundancy]\label{lem:bianchi-onshell}
+For every smooth periodic (or rapidly decaying) $\mathfrak{g}$-valued gauge field $A_\mu(x)$ on $\mathbb{R}^4$:
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+\item $\OFc = 2\,\OFp$ pointwise.
+\item Modulo total divergences $\partial_\mu J_\mu(x)$ (hence identically under spatial integration $\int d^4x$), the continuum Bianchi identity $D_\rho F_{\mu\nu} + D_\mu F_{\nu\rho} + D_\nu F_{\rho\mu} = 0$ enforces
+\begin{equation}\label{eq:bianchi-op}
+\int d^4x\,\big(\OEOM - \ODF - \OFc\big) = 0.
+\end{equation}
+\item Under the local gauge-covariant $O(a^2)$ field redefinition $A_\nu \mapsto A_\nu + \alpha a^2 \sum_\mu D_\mu F_{\mu\nu}$, the continuum action transforms as
+\begin{equation}
+\int d^4x\,\LYM(A + \alpha a^2 D\cdot F) = \int d^4x\,\Big(\LYM(A) - \alpha a^2\,\OEOM(A)\Big) + O(a^4).
+\end{equation}
+Hence $+c_{\mathrm{EOM}}\,a^2\,\OEOM$ is strictly removable from all classical on-shell observables by choosing $\alpha = +c_{\mathrm{EOM}}$, whereas $\OB$ and $\OFc$ are linearly independent of $\OEOM$ and remain non-vanishing physical on-shell $O(a^2)$ artifacts.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) By cyclicity of the trace and antisymmetry $F_{\alpha\beta} = -F_{\beta\alpha}$,
+$\sum_{\mu,\nu,\rho}\Tr(F_{\nu\rho} F_{\mu\nu} F_{\rho\mu}) = \sum_{\mu,\nu,\rho}\Tr(F_{\mu\nu} F_{\rho\mu} F_{\nu\rho}) = -\sum_{\mu,\nu,\rho}\Tr(F_{\mu\nu} F_{\nu\rho} F_{\rho\mu})$ (relabelling $\nu\leftrightarrow\rho$), so $\OFc = -\sum \Tr((F_{\mu\nu}F_{\nu\rho} - F_{\nu\rho}F_{\mu\nu})F_{\rho\mu}) = 2\,\OFp$.
+(ii) Integrating by parts twice (using $\int\langle D_\mu X, Y\rangle = -\int\langle X, D_\mu Y\rangle$) and applying $[D_\mu, D_\rho] F_{\rho\nu} = [F_{\mu\rho}, F_{\rho\nu}]$ gives
+\begin{align*}
+\int \OEOM &= -\int \sum_{\mu,\rho,\nu}\langle F_{\mu\nu}, D_\mu D_\rho F_{\rho\nu}\rangle
+= -\int \sum_{\mu,\rho,\nu}\langle F_{\mu\nu}, D_\rho D_\mu F_{\rho\nu} + [F_{\mu\rho}, F_{\rho\nu}]\rangle \\
+&= +\int \sum_{\mu,\rho,\nu}\langle D_\rho F_{\mu\nu}, D_\mu F_{\rho\nu}\rangle - \int \sum_{\mu,\rho,\nu}\langle F_{\mu\nu}, [F_{\mu\rho}, F_{\rho\nu}]\rangle.
+\end{align*}
+Squaring the Bianchi identity $D_\rho F_{\mu\nu} + D_\mu F_{\nu\rho} + D_\nu F_{\rho\mu} = 0$ and using $F_{\nu\rho} = -F_{\rho\nu}$ yields $3\sum\|D_\rho F_{\mu\nu}\|^2 - 6\sum\langle D_\rho F_{\mu\nu}, D_\mu F_{\rho\nu}\rangle = 0$, so the first term equals $+\int \ODF$. For the second term, antisymmetry gives $[F_{\mu\rho}, F_{\rho\nu}] = -[F_{\nu\rho}, F_{\rho\mu}]$, and trace invariance $\langle A, [B, C]\rangle = \langle [A, B], C\rangle$ gives $-\sum\langle F_{\mu\nu}, [F_{\mu\rho}, F_{\rho\nu}]\rangle = +\sum\langle [F_{\mu\nu}, F_{\nu\rho}], F_{\rho\mu}\rangle = +\OFc$. Thus $\int(\OEOM - \ODF - \OFc) = 0$.
+(iii) Varying $\LYM = \tfrac{1}{4}\sum_{\mu,\nu}\|F_{\mu\nu}\|^2$ under $\delta A_\nu = \alpha a^2 \sum_\mu D_\mu F_{\mu\nu}$ yields $\delta F_{\mu\nu} = D_\mu \delta A_\nu - D_\nu \delta A_\mu$ and, using $\int \langle X, D_\mu Y\rangle = -\int \langle D_\mu X, Y\rangle$,
+\begin{align*}
+\delta \int \LYM &= \frac{1}{2}\int \sum_{\mu,\nu}\langle F_{\mu\nu}, D_\mu \delta A_\nu - D_\nu \delta A_\mu\rangle
+= \int \sum_{\mu,\nu}\langle F_{\mu\nu}, D_\mu \delta A_\nu\rangle \\
+&= -\int \sum_\nu \Big\langle \sum_\mu D_\mu F_{\mu\nu},\, \delta A_\nu\Big\rangle
+= -\alpha a^2 \int \OEOM.
+\end{align*}
+Thus choosing $\alpha = +c_{\mathrm{EOM}}$ cancels $+c_{\mathrm{EOM}} a^2 \OEOM$ identically through $O(a^2)$. On a classical solution $D_\mu F_{\mu\nu} = 0$ (e.g., an anti-self-dual instanton or a plane wave superposition), $\OEOM = 0$ while $\OFc \neq 0$ generically~\cite{LuscherWeisz1985a}.
+\end{proof}
+
+\paragraph{Lattice link parallel transport and unit-edge normalization.}
+We represent the $D_4$ root lattice in $\mathbb{Z}^4$ as $D_4 = \{x \in \mathbb{Z}^4 : \sum_{\mu=0}^3 x_\mu \in 2\mathbb{Z}\}$, whose $24$ nearest-neighbor root vectors $\Phi = \{\pm e_\mu \pm e_\nu : 0 \le \mu < \nu \le 3\}$ satisfy $|r|^2 = 2$. To compare lattice spacing $a$ directly against $\mathbb{Z}^4$ at equal physical nearest-neighbor edge length $a$, we rescale physical coordinates by $\tilde{r} = r / \sqrt{2}$ (so $|\tilde{r}| = 1$). Along each directed link $(x, r)$ ($r \in \Phi$), the continuum gauge field $A_\mu$ induces the exact path-ordered parallel transporter
+\begin{equation}\label{eq:parallel-transport}
+U_r(x) \coloneqq \mathcal{P}\exp\!\left(\int_0^a \tilde{r}\cdot A(x + t\tilde{r})\,dt\right),\qquad
+\frac{d}{dt}U(t) = U(t)\,\big(\tilde{r}\cdot A(x + t\tilde{r})\big),\quad U(0)=I.
+\end{equation}
+For any translation-invariant family $\mathcal{C}$ of unoriented closed $D_4$ loops of length $L$, the per-site Wilson action density $S_{\mathcal{C}}(x) \coloneqq \frac{1}{L}\sum_{\gamma \in \mathcal{C}_0} \ReTr(I - W_\gamma(x))$ (where $\mathcal{C}_0$ is the set of distinct unoriented loops in $\mathcal{C}$ incident to the origin) admits the continuum Symanzik expansion
+\begin{equation}\label{eq:symanzik-def}
+\frac{1}{c_4(\mathcal{C})}\int d^4x\, S_{\mathcal{C}}(x)
+= a^4 \int d^4x\,\LYM(x) + a^6 \int d^4x\,\Big(c_{B_4}\,\OB + c_{\mathrm{EOM}}\,\OEOM + c_{F^3}^{\mathrm{comm}}\,\OFc\Big) + O(a^8),
+\end{equation}
+where $c_4(\mathcal{C}) \in \mathbb{Q}_{>0}$ is the continuum action normalization per site at unit edge length $a=1$. (Note that $c_{F^3}^{\mathrm{prod}} = 2\,c_{F^3}^{\mathrm{comm}}$ when written in terms of $\OFp = -\sum\Tr(F_{\mu\nu}F_{\nu\rho}F_{\rho\mu})$.)
+
+\section{Complete Classification of Length-\texorpdfstring{$\le 4$ $D_4$}{<= 4 D4} Loops and Unconditional OS Positivity}\label{sec:classification}
+
+Around any fixed root $r_0 \in \Phi$, the inner products $r_0 \cdot r$ ($r \in \Phi$) partition $\Phi$ into five exact shells of sizes $(1, 8, 6, 8, 1)$ corresponding to $r_0\cdot r \in \{-2, -1, 0, +1, +2\}$. Moreover, $\Phi$ satisfies the exact fourth-order $O(4)$ isotropy identity
+\begin{equation}\label{eq:4th-isotropy}
+\sum_{r \in \Phi} r_\alpha r_\beta r_\gamma r_\delta = 4\,(\delta_{\alpha\beta}\delta_{\gamma\delta} + \delta_{\alpha\gamma}\delta_{\beta\delta} + \delta_{\alpha\delta}\delta_{\beta\gamma}),
+\end{equation}
+verified in Lean~4.36.0 (\texttt{d4\_fourth\_moment\_\allowbreak exact\_o4\_isotropy}).
+
+\begin{theorem}[Exhaustive Length-$\le 4$ Classification and Positive-Weight $\Tr(F^3)$ No-Go]\label{thm:classification-nogo}
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+\item Every length-3 closed root walk without backtracking on $D_4$ lies in the single $W(F_4) = \mathrm{Aut}(D_4)$ orbit of equilateral $K_3$ triangles ($96$ distinct unoriented incident to $0$, i.e., $32/\text{vertex}$).
+\item There are exactly $2{,}256$ ordered ($1{,}128$ distinct unoriented) simple closed root cycles of length $4$ incident to the origin in $D_4$, partitioning exhaustively into exactly four $W(F_4) = \mathrm{Aut}(D_4)$ orbits characterized by their pairwise step inner products $(r_1\!\cdot\!r_2,\allowbreak r_1\!\cdot\!r_3,\allowbreak r_1\!\cdot\!r_4,\allowbreak r_2\!\cdot\!r_3,\allowbreak r_2\!\cdot\!r_4,\allowbreak r_3\!\cdot\!r_4)$ as listed in Table~\ref{tab:classification}. (Under the index-6 subgroup $W(D_4)$ of order $192$, these four $W(F_4)$ orbits split into $10$ sub-orbits according to the three 16-cell triality blocks; full $O(4)$ lattice isotropy at $O(a^2)$ requires $W(F_4)$-invariant actions.)
+\item For every compact Lie group $G$ and faithful unitary representation, the exact unit-edge ($a=1$) tree-level $O(a^2)$ Symanzik coefficients of all five length-$\le 4$ $W(F_4)$ orbits (plus the length-6 planar $1\times 2$ rectangles and simple $A_2$ hexagons, $16/\text{vertex}$, and $\mathbb{Z}^4$ Wilson squares for reference) are given in Table~\ref{tab:classification}.
+\item \textbf{(Positive-Weight $\Tr(F^3)$ No-Go.)} For \emph{any} non-negative $W(F_4)$-invariant loop weights $(w_{K_3}, w_\square, w_{\mathrm{rh}}, w_{\mathrm{ch}}) \ge 0$ (not all zero) on the four non-Petrie length-$\le 4$ orbits, the total continuum normalization $D = w_{K_3} + 3 w_\square + 6 w_{\mathrm{rh}} + 12 w_{\mathrm{ch}} > 0$ and the matched $\OFc$ coefficient satisfy
+\begin{equation}
+c_{F^3}^{\mathrm{comm}} = \frac{w_{K_3} + 6 w_\square + 12 w_{\mathrm{rh}} + 12 w_{\mathrm{ch}}}{96\,(w_{K_3} + 3 w_\square + 6 w_{\mathrm{rh}} + 12 w_{\mathrm{ch}})} \ge \frac{1}{96} > 0.
+\end{equation}
+Adding positive weights of $1\times 2$ rectangles or $A_2$ hexagons ($c_{F^3}^{\mathrm{comm}} = +\tfrac{5}{96}$) only raises this lower bound further. Thus no positive $W(F_4)$-invariant combination of planar loops or skew chairs on $D_4$ achieves tree-level non-Abelian on-shell $O(a^2)$ Symanzik improvement.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exhaustive classification of all simple length-$\le 4$ $D_4$ loop orbits, 6-link planar loops, and $\mathbb{Z}^4$ Wilson reference at unit edge length $a=1$ ($\LYM = -\tfrac{1}{4}\sum\Tr(F_{\mu\nu}^2)$). Here $c_{F^3}^{\mathrm{prod}} = 2\,c_{F^3}^{\mathrm{comm}}$.}
+\label{tab:classification}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Loop Family & $L$ & Dim & Count/v & $\max\Delta x_\mu$ & Site-RP ($\theta_\mu$) & $c_4$ & $c_{B_4}$ & $c_{\mathrm{EOM}}$ & $c_{F^3}^{\mathrm{comm}}$ \\
+\midrule
+$\mathbb{Z}^4$ Wilson square (ref.) & 4 & 2D & 6 & 1 & Yes (0-strad.) & $1$ & $-\tfrac{1}{24}$ & $0$ & $0$ \\
+\midrule
+$D_4$ $K_3$ triangle $(-1,-1,-1)$ & 3 & 2D & 32 & 1 & \textbf{Yes (0-strad.)} & $1$ & $0$ & $-\tfrac{1}{72}$ & $+\tfrac{1}{96}$ \\
+$D_4$ Orth.\ square $(0,-2,0,0,-2,0)$ & 4 & 2D & 18 & 2 & Yes ($\theta$-sym.) & $3$ & $0$ & $-\tfrac{1}{36}$ & $+\tfrac{1}{48}$ \\
+$D_4$ $60^\circ$ rhombus $(-1,-2,1,1,-2,-1)$ & 4 & 2D & 48 & 2 & No ($\theta$-asym.) & $6$ & $0$ & $-\tfrac{1}{36}$ & $+\tfrac{1}{48}$ \\
+$D_4$ Skew chair $(-1,-1,0,0,-1,-1)$ & 4 & 3D & 144 & 2 & Yes ($\theta$-sym.) & $12$ & $0$ & $-\tfrac{1}{48}$ & $+\tfrac{1}{96}$ \\
+\textbf{$D_4$ Petrie $\Ptet$ $(-1,0,-1,-1,0,-1)$} & \textbf{4} & \textbf{3D} & \textbf{72} & \textbf{1} & \textbf{Yes (0-strad.)} & $\mathbf{3}$ & $\mathbf{0}$ & $-\mathbf{\tfrac{1}{72}}$ & $\mathbf{0}$ \\
+\midrule
+$D_4$ $1\times 2$ rectangle (planar) & 6 & 2D & --- & 3 & No & --- & $0$ & $-\tfrac{5}{72}$ & $+\tfrac{5}{96}$ \\
+$D_4$ $A_2$ hexagon (planar) & 6 & 2D & 16 & 2 & No & --- & $0$ & $-\tfrac{5}{72}$ & $+\tfrac{5}{96}$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_len4_classification_and_os_rp.pdf}
+\caption{(a) Exact on-shell $O(a^2)$ non-Abelian $\Tr(F^3)$ anomaly $96\,c_{F^3}^{\mathrm{comm}}$ across all five simple length-$\le 4$ $D_4$ loop orbits and length-6 planar loops: every non-Petrie loop is bounded below by $+1/96$, while the tetrahedral Petrie 4-cycle $\Ptet$ achieves exact zero. (b) Maximum coordinate span $\max_\mu \Delta x_\mu$ and $\theta_\mu$-straddling structure: $K_3$ and $\Ptet$ are the unique zero-straddling orbits ($\max\Delta x_\mu = 1$); squares and skew chairs straddle only via $\theta_\mu$-symmetric loops (retaining Seiler RP for positive couplings), whereas $60^\circ$ rhombuses straddle asymmetrically.}
+\label{fig:classification}
+\end{figure}
+
+\begin{theorem}[Unconditional OS Site-Reflection Positivity and Uniqueness of $\Ptet$]\label{thm:os-rp}
+For each Euclidean axis $\mu \in \{0,1,2,3\}$, let $\theta_\mu : D_4 \to D_4$ be the coordinate site reflection flipping $x_\mu \mapsto -x_\mu$ (an exact automorphism of $D_4$ since $\sum_\nu x_\nu \equiv \sum_\nu (\theta_\mu x)_\nu \pmod 2$). Let $\Lambda_+^\mu = \{x \in D_4 : x_\mu \ge 0\}$ and $\Lambda_-^\mu = \{x \in D_4 : x_\mu \le 0\}$.
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+\item Every $K_3$ triangle and every tetrahedral Petrie 4-cycle $\gamma \in \Ptet$ has coordinate span $\max_{v,w\in\gamma}|v_\mu - w_\mu| \le 1$ along all four axes $\mu \in \{0,1,2,3\}$. Consequently, \emph{zero} loops in $K_3 \cup \Ptet$ straddle the hyperplane $\{x_\mu = 0\}$: every loop lies entirely in $\Lambda_+^\mu$ or entirely in $\Lambda_-^\mu$.
+\item Therefore, for \emph{any} $\beta_\triangle \ge 0$, $\beta_{\mathrm{tet}} \ge 0$, and \emph{any} compact Lie group $G$, the lattice action $S = \beta_\triangle S_{K_3} + \beta_{\mathrm{tet}} S_{\mathrm{tet}}$ decomposes with zero cross-terms as $S = S_+ + \Theta_\mu(S_+)$ (up to double-counting loops contained purely inside $\{x_\mu = 0\}$, whose positive weight splits symmetrically $\tfrac{1}{2}+\tfrac{1}{2}$). By the Osterwalder--Seiler theorem~\cite{OsterwalderSeiler1978,Seiler1982}, the Gibbs measure satisfies unconditional site-reflection positivity $\langle \overline{\Theta_\mu(F)}\, F \rangle \ge 0$ for all observables $F$ supported on $\Lambda_+^\mu$, yielding a positive semi-definite two-step transfer matrix $\mathcal{T}^2 \ge 0$.
+\item Conversely, among the four simple length-4 $W(F_4) = \mathrm{Aut}(D_4)$ orbits on $D_4$, $\Ptet$ is the \emph{unique} orbit with zero straddling loops ($\max_\mu \Delta x_\mu = 1$). Among distinct unoriented loops incident to the origin $0$, orthogonal squares have $12$ loops with $\Delta x_0 = 2$ of which exactly $6$ strictly straddle $\{x_0 = 0\}$ (connecting $x_0 = -1$ to $x_0 = +1$), $60^\circ$ rhombuses have $48$ with $\Delta x_0 = 2$ of which $24$ strictly straddle $\{x_0 = 0\}$, and skew chairs have $48$ with $\Delta x_0 = 2$ of which $24$ strictly straddle $\{x_0 = 0\}$. Every one of the $6$ straddling squares and $24$ straddling skew chairs is $\theta_0$-invariant ($\theta_0(\gamma) = \gamma$), permitting Osterwalder--Seiler positive-type factorization for \emph{non-negative} couplings (consistent with~\cite{Eriksson2026Cycle1}). By contrast, all $24$ straddling $60^\circ$ rhombuses are $\theta_0$-asymmetric ($\theta_0(\gamma) \neq \gamma$), and the pure $60^\circ$-rhombus action strictly violates OS site-reflection positivity for all sufficiently small $\beta > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because every vertex pair $\{v, w\}$ of a regular tetrahedron $T \subset D_4$ satisfies $v - w \in \Phi$, every coordinate difference $|v_\mu - w_\mu|$ belongs to $\{0, 1\}$ (since every root in $\Phi$ has entries in $\{-1, 0, +1\}$). Hence $\max_{v,w\in T}(v_\mu - w_\mu) \le 1$, so no tetrahedron can simultaneously contain a vertex with $v_\mu \le -1$ and a vertex with $w_\mu \ge +1$. Every Petrie 4-cycle has vertex set equal to its parent tetrahedron $T$, proving (i). Part (ii) follows directly from Osterwalder--Seiler factorization of $\exp(-S_+ - \Theta_\mu(S_+))$ against the reflection-invariant product Haar measure on links~\cite{OsterwalderSeiler1978}.
+
+For part (iii), the exact counts of $\Delta x_0 = 2$ loops, strictly straddling loops, and $\theta_0$-symmetric vs.\ $\theta_0$-asymmetric loops are verified exhaustively across all $2{,}256$ ordered simple 4-cycles in Lean~4.36.0 (\texttt{d4\_straddling\_and\_\allowbreak theta0\_symmetry\_exact}) and Certificate~2. To prove that the pure $60^\circ$-rhombus action violates site-reflection positivity at small $\beta > 0$, take the explicit straddling $60^\circ$ rhombus $\gamma_0 = (0 \to (1,0,-1,0) \to (0,-1,-1,0) \to (-1,-1,0,0) \to 0)$, split at its $\{x_0 = 0\}$ vertices $v_a = 0$ and $v_b = (0,-1,-1,0)$ into the $\Lambda_+^0$ path $p_+ = (0 \to (1,0,-1,0) \to v_b)$ and the $\Lambda_-^0$ path $p_- = (0 \to (-1,-1,0,0) \to v_b)$, and set $q_+ \coloneqq \theta_0(p_-) = (0 \to (1,-1,0,0) \to v_b) \subset \Lambda_+^0$ ($q_+ \neq p_+$). For $G = \mathrm{U}(1)$, define the $\Lambda_+^0$-supported observable $F \coloneqq U_{p_+} - U_{q_+}$. Expanding $\langle \overline{\Theta_0(F)}\,F \rangle_\beta$ in powers of $\beta > 0$: the $O(\beta^0)$ term vanishes since $p_+, q_+ \subset \Lambda_+^0$ share no links with $\theta_0(p_+), \theta_0(q_+) \subset \Lambda_-^0$; at $O(\beta^1)$, the diagonal closures $p_+ \cup \theta_0(p_+)$ and $q_+ \cup \theta_0(q_+)$ have Gram signature $(-1,-1,0,0,-1,-1)$ (they are \emph{skew chairs}, not $60^\circ$ rhombuses, verified in Certificate~2), so both diagonal $O(\beta)$ expectations vanish identically, while the off-diagonal closures $p_+ \cup \theta_0(q_+) = \gamma_0$ and $q_+ \cup \theta_0(p_+) = \theta_0(\gamma_0)$ are both active $60^\circ$ rhombuses, yielding $\langle \overline{\Theta_0(F)}\,F \rangle_\beta = -\beta + O(\beta^2) < 0$ for all sufficiently small $\beta > 0$ (and identically $-\beta/(2N) + O(\beta^2) < 0$ for $\SU(N)$ using matrix-entry observables).
+\end{proof}
+
+\begin{remark}[Link Reflection vs.\ Site Reflection on $D_4$]
+Unlike $\mathbb{Z}^4$, the shifted hyperplane reflection $x_0 \mapsto 1 - x_0$ is not a lattice automorphism of $D_4$ (it reverses the parity of $\sum_\mu x_\mu$). Thus site reflection $\theta_\mu: x_\mu \mapsto -x_\mu$ (with two-step transfer matrix positivity $\mathcal{T}^2 \ge 0$) is the canonical Euclidean reflection structure on $D_4$. Note also that the 288 Petrie 4-cycles incident to the origin display exact $W(F_4)/W(D_4) \cong S_3$ outer-automorphism (triality) democracy across the three four-element orthogonal 16-cell root blocks $B_0 = \{\pm e_0 \pm e_1, \pm e_2 \pm e_3\}$, $B_1 = \{\pm e_0 \pm e_2, \pm e_1 \pm e_3\}$, $B_2 = \{\pm e_0 \pm e_3, \pm e_1 \pm e_2\}$~\cite{Eriksson2026Cycle1}: precisely $96$ cycles use edge-block multiset $(0,0,1,1)$, $96$ use $(0,0,2,2)$, and $96$ use $(1,1,2,2)$ (\texttt{d4\_petrie\_s3\_triality\_democracy}).
+\end{remark}
+
+\section{The Spherical Bianchi Defect and Universal Non-Abelian Proof}\label{sec:bianchi}
+
+We now prove Theorem~\ref{thm:petrie-bianchi} conceptually in three lines of Lie-group algebra, explaining \emph{why} $\Ptet$ identically cancels the non-Abelian $\OFc$ anomaly of $K_3$ triangles for \emph{every} compact Lie group $G$, \emph{every} representation $R$, and \emph{every} smooth spatially varying gauge field $A_\mu(x)$.
+
+\begin{lemma}[Incidence Structure of Regular Tetrahedra in $D_4$]\label{lem:tet-incidence}
+There are exactly $96$ regular tetrahedra $T = \{0, u, v, w\} \subset D_4$ incident to the origin ($24/\text{vertex}$), where $u, v, w \in \Phi$ satisfy $u\cdot v = v\cdot w = w\cdot u = 1$. Every $K_3$ triangle $\{0, u, v\} \subset D_4$ is a triangular face of \emph{exactly three} regular tetrahedra. Each tetrahedron $T$ carries $4$ triangular faces and $3$ distinct unoriented equatorial Petrie 4-cycles (its Hamiltonian 4-cycles):
+\begin{equation}
+\pi_1 = (0 \to u \to v \to w \to 0),\qquad
+\pi_2 = (0 \to u \to w \to v \to 0),\qquad
+\pi_3 = (0 \to v \to u \to w \to 0).
+\end{equation}
+Hence the $288$ unoriented Petrie 4-cycles incident to $0$ ($72/\text{vertex}$) are in exact $3:1$ correspondence with the regular tetrahedra, and summing all $4$ faces over all regular tetrahedra covers every $K_3$ triangle with uniform multiplicity $3$.
+\end{lemma}
+
+\begin{theorem}[Universal Spherical Bianchi Cancellation on $D_4$]\label{thm:petrie-bianchi}
+Let $G$ be any compact Lie group in any faithful unitary representation, and let $A_\mu(x)$ be any smooth $\mathfrak{g}$-valued gauge field on $\mathbb{R}^4$.
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+\item \textbf{(Single-Tetrahedron Spherical Bianchi Defect.)} For any regular tetrahedron $T = \{v_0, v_1, v_2, v_3\} \subset D_4$, let the three based triangular face holonomies at $v_0$ be
+\begin{equation}
+W_a = U_{01} U_{12} U_{20} = e^{X_a},\qquad
+W_b = U_{02} U_{23} U_{30} = e^{X_b},\qquad
+W_c = U_{03} U_{31} U_{10} = e^{X_c},
+\end{equation}
+and let $W_d = U_{12} U_{23} U_{31}$ be the opposite face. Then the exact non-Abelian lattice Bianchi identity on $\partial T \cong S^2$ reads
+\begin{equation}\label{eq:exact-bianchi}
+W_a W_b W_c = U_{01}\, W_d\, U_{01}^{-1} \eqqcolon e^{X_d},
+\end{equation}
+while the three Petrie 4-cycle holonomies are exact two-face products:
+\begin{equation}\label{eq:petrie-products}
+P_1 = W_a W_b,\qquad P_2 = (W_b W_c)^{-1},\qquad P_3 = (W_c W_a)^{-1}.
+\end{equation}
+Consequently, for $X_a, X_b, X_c = O(a^2)$, the difference between the three Petrie Wilson actions and the four face Wilson actions satisfies the exact universal identity
+\begin{equation}\label{eq:spherical-defect}
+\sum_{k=1}^3 \ReTr(I - P_k) - \sum_{f=1}^4 \ReTr(I - W_f)
+= +\frac{1}{2}\Tr\!\big(X_a\,[X_b, X_c]\big) + O(a^7).
+\end{equation}
+\item \textbf{(Exact Cancellation of $c_{F^3}^{\mathrm{comm}}$.)} Summing~\eqref{eq:spherical-defect} over all $24$ regular tetrahedra per site in $D_4$ gives, at unit edge length $a=1$,
+\begin{equation}
+S_{\mathrm{tet}}(x) - 3\,S_{K_3}(x) = -\frac{3}{96}\,a^6\,\OFc(x) + O(a^7).
+\end{equation}
+Since $c_4(\Ptet) = 3\,c_4(K_3) = 3$ while $K_3$ has $(c_{B_4}, c_{\mathrm{EOM}}, c_{F^3}^{\mathrm{comm}}) = (0, -\tfrac{1}{72}, +\tfrac{1}{96})$, the tetrahedral Petrie 4-cycle action $\Ptet$ satisfies
+\begin{equation}
+c_{B_4}(\Ptet) = 0,\qquad c_{\mathrm{EOM}}(\Ptet) = -\frac{1}{72},\qquad c_{F^3}^{\mathrm{comm}}(\Ptet) = \frac{1}{96} - \frac{1}{96} = 0
+\end{equation}
+identically for every compact Lie group $G$ and every smooth gauge field $A_\mu(x)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Expanding $W_a W_b W_c = (U_{01}U_{12}U_{20})(U_{02}U_{23}U_{30})(U_{03}U_{31}U_{10}) = U_{01}(U_{12}U_{23}U_{31})U_{01}^{-1}$ proves~\eqref{eq:exact-bianchi}, and canceling internal chords $U_{20}U_{02}=I$ proves~\eqref{eq:petrie-products}. Because $X_a, X_b, X_c = O(a^2)$ are anti-Hermitian, $\ReTr(I - e^X) = -\tfrac{1}{2}\Tr(X^2) + O(a^8)$ (the $X^4$ term is $O(a^8)$!). By gauge invariance of the trace, $\Tr((U_{01}\log W_d U_{01}^{-1})^2) = \Tr(X_d^2)$. Now apply the Baker--Campbell--Hausdorff (BCH) series to $O(a^5)$:
+\begin{align}
+\log P_1 &= X_a + X_b + \tfrac{1}{2}[X_a, X_b] + O(a^6), \\
+X_d &= \log(e^{X_a} e^{X_b} e^{X_c}) = X_a + X_b + X_c + \tfrac{1}{2}\big([X_a, X_b] + [X_a, X_c] + [X_b, X_c]\big) + O(a^6).
+\end{align}
+For each Petrie cycle, squaring and taking the trace gives
+\begin{equation}
+\Tr\!\big((\log P_1)^2\big) = \Tr\!\big((X_a+X_b)^2\big) + \Tr\!\big((X_a+X_b)[X_a, X_b]\big) + O(a^8) = \Tr\!\big((X_a+X_b)^2\big) + O(a^8),
+\end{equation}
+because $\Tr(A[A,B]) = \Tr(B[A,B]) = 0$ by cyclicity of the trace! By contrast, for $X_d$,
+\begin{align}
+\Tr(X_d^2) &= \Tr\!\big((X_a+X_b+X_c)^2\big) + \Tr\!\big((X_a+X_b+X_c)([X_a,X_b]+[X_a,X_c]+[X_b,X_c])\big) + O(a^8) \nonumber\\
+&= \Tr\!\big((X_a+X_b+X_c)^2\big) + \Tr\!\big(X_a[X_b,X_c] + X_b[X_a,X_c] + X_c[X_a,X_b]\big) + O(a^8) \nonumber\\
+&= \Tr\!\big((X_a+X_b+X_c)^2\big) + \Tr\!\big(X_a[X_b,X_c]\big) + O(a^8),
+\end{align}
+where we used $\Tr(X_b[X_a,X_c]) = -\Tr(X_a[X_b,X_c])$ and $\Tr(X_c[X_a,X_b]) = +\Tr(X_a[X_b,X_c])$, so $1 - 1 + 1 = +1$! Finally, in \emph{every} associative algebra with cyclic trace, the quadratic terms cancel identically to all orders in $a$:
+\begin{equation}\label{eq:quad-identity}
+\Tr\!\big((X_a+X_b)^2 + (X_b+X_c)^2 + (X_c+X_a)^2\big)
+\equiv \Tr\!\big(X_a^2 + X_b^2 + X_c^2 + (X_a+X_b+X_c)^2\big).
+\end{equation}
+Multiplying $\sum_{k=1}^3 \Tr((\log P_k)^2) - \sum_{f=1}^4 \Tr(X_f^2) = -\Tr(X_a[X_b, X_c]) + O(a^8)$ by $-\tfrac{1}{2}$ yields~\eqref{eq:spherical-defect}. Notice that the $O(a^3)$ covariant-derivative pieces of $X_a, X_b, X_c$ enter $\Tr(X_a[X_b,X_c])$ only at $O(a^7)$, so the $O(a^6)$ defect depends solely on the leading curvature $X_a = \tfrac{a^2}{2} F(\tilde{u}, \tilde{v}) + O(a^3)$.
+
+(ii) Because $\ReTr(I - W_\gamma) = -\tfrac{1}{2}\Tr((\log W_\gamma)^2) + O(a^8)$ and $\log W_\gamma$ to $O(a^4)$ is governed purely by the universal free-Lie-algebra BCH/Magnus series (involving only Lie brackets and scalar derivatives, with no representation-dependent Casimir ratios), the coefficients $(c_{B_4}, c_{\mathrm{EOM}}, c_{F^3}^{\mathrm{comm}})$ are universal across all compact Lie groups $G$ and all faithful unitary representations. Summing $\tfrac{1}{2}\Tr(X_a[X_b, X_c])$ over the $24$ regular tetrahedra per site (with $X_a = \tfrac{1}{4} F_{\mu\nu} u_\mu v_\nu$, etc., at unit edge length $\tilde{u} = u/\sqrt{2}$) evaluates by $W(F_4)$ tensor contraction to $-\tfrac{1}{32}\OFc = 3\cdot(-\tfrac{1}{96})\OFc$ (verified identically in Certificates~3, 4, 5, and 6 for $\SU(2)$ and $\SU(3)$). Dividing by $c_4(\Ptet) = 3$ shifts $c_{F^3}^{\mathrm{comm}}$ by $-\tfrac{1}{96}$, leaving $c_{B_4} = 0$, $c_{\mathrm{EOM}} = -\tfrac{1}{72}$, and $c_{F^3}^{\mathrm{comm}} = 0$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_tetrahedral_bianchi_and_brillouin_zone.pdf}
+\caption{(a) Regular $D_4$ tetrahedron $T = \{v_0,v_1,v_2,v_3\}$ and one of its three equatorial Petrie 4-cycles $P_1 = W_a W_b$ (green directed cycle) with internal chords dashed; the spherical Bianchi identity $W_a W_b W_c = U_{01} W_d U_{01}^{-1}$ generates the exact $O(a^6)$ defect $\Delta c_{F^3}^{\mathrm{comm}} = -1/96$. (b) Exact 4D Brillouin-zone spectrum along $\Gamma \to X \to M \to W \to \Gamma$: $M^{\mathrm{tet}}(p) \equiv 3 M^\triangle(p)$ has $3$ strictly positive acoustic branches, $1$ exact longitudinal gauge zero mode, and $8$ gapped optical branches ($M_0/c_4 = 12\,\Popt$), with zero doublers and zero ghosts; dashed curves show the ghost-free negative-weight two-cell action $K_3 - \tfrac{1}{6}\square$.}
+\label{fig:bianchi-bz}
+\end{figure}
+
+\section{Exact Propagator Equivalence, Non-Abelian Optical Decoupling, and Spatially Varying Magnus Verification}\label{sec:optical-magnus}
+
+Because $D_4$ has $12$ undirected links per vertex (corresponding to the $12$ positive roots $\Phi^+$) while a continuum gauge potential $A_\mu(x)$ has only $4$ components, any lattice gauge action on $D_4$ carries $8$ gapped \emph{optical link modes} orthogonal to the $4$-dimensional acoustic subspace $\mathrm{Im}(S)$, where $S \in \mathbb{Z}^{12\times 4}$ has rows $r_j \in \Phi^+$ ($S^T S = 6\,I_4$) and the orthogonal optical projector is $\Popt \coloneqq I_{12} - \tfrac{1}{6} S S^T$~\cite{Eriksson2026Cycle1}. A critical check for any Symanzik expansion on $D_4$ is whether integrating out the $8$ optical modes at $O(a^3)$ via a Schur complement $-\tfrac{1}{2} b^{(3)T} M_0^+ b^{(3)}$ could feed back into the $O(a^6)$ effective action!
+
+\begin{theorem}[All-Orders Abelian Equivalence and Non-Abelian Optical Decoupling]\label{thm:propagator-optical}
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+\item \textbf{(Exact All-Orders Abelian Equivalence.)} For every momentum $p \in \mathbb{R}^4$, the $12\times 12$ Hermitian Abelian quadratic fluctuation operators of $\Ptet$ and $K_3$ satisfy
+\begin{equation}
+M^{\mathrm{tet}}(p) \equiv 3\,M^\triangle(p) \qquad \forall\, p \in \mathbb{R}^4,
+\end{equation}
+with exact zero-momentum optical mass matrix $M_0^{\mathrm{tet}} = 36\,\Popt = 3\,M_0^\triangle$ (equivalently $144\,I_{12} - 24\,S S^T$ summed over the $288$ Petrie cycles incident to $0$, verified in Lean~4.36.0 theorem \texttt{d4\_petrie\_exact\_\allowbreak optical\_mass\_matrix}). Across the entire 4D first Brillouin zone, $M^{\mathrm{tet}}(p)$ has a single exact longitudinal gauge zero mode, $3$ strictly positive physical transverse gluon branches (zero doublers), and $8$ strictly gapped optical branches.
+\item \textbf{(Exact Non-Abelian Optical Decoupling on Arbitrary Smooth Fields.)} Let $A_\mu(x)$ be an arbitrary smooth spatially varying non-Abelian $\mathfrak{g}$-valued gauge field, with path-ordered links $U_r^{(0)}(x)$ given by~\eqref{eq:parallel-transport}. Under local link perturbations $U_j(x) = e^{\epsilon \eta_j(x)} U_j^{(0)}(x)$ ($j=0,\dots,11$), the local staple forcing $b_j(x) = \sum_{\gamma \ni (x, r_j)} \mathrm{Im}(W_\gamma(x)) = a^2 b_j^{(2)}(x) + a^3 b_j^{(3)}(x) + O(a^4)$ satisfies, for each of $K_3$, $\square$, and $\Ptet$:
+\begin{equation}
+b_j^{(2)}(x) \equiv 0 \qquad\text{and}\qquad \Popt\,b^{(3)}(x) \equiv 0 \qquad \forall\,x \in \mathbb{R}^4.
+\end{equation}
+Hence the tree-level optical Schur complement vanishes identically at $O(a^6)$, and optical back-reaction enters only at $O(a^8)$ or higher.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) In the Abelian limit $[X_i, X_j]=0$, the spherical Bianchi identity~\eqref{eq:exact-bianchi} is linear ($X_d = X_a + X_b + X_c$) for every momentum $p$, so the quadratic identity~\eqref{eq:quad-identity} holds at every $p \in \mathbb{R}^4$ for every regular tetrahedron $T$. Summing over all $24$ tetrahedra per site and using Lemma~\ref{lem:tet-incidence} (multiplicity $3$ per $K_3$ triangle) yields $M^{\mathrm{tet}}(p) \equiv 3\,M^\triangle(p)$ identically. This identity is additionally cross-checked entry-by-entry over $\mathbb{Q}(i)$ at generic Pythagorean-rational phases $z_\mu = e^{i p_\mu} \in \{\tfrac{3+4i}{5}, \tfrac{5-12i}{13}, \tfrac{-8+15i}{17}, \tfrac{7+24i}{25}\}$ in Certificate~8.
+
+To prove exact doubler-freeness across the entire continuous 4D Brillouin zone $\mathbb{R}^4 / 2\pi D_4^*$, observe that $M^\triangle(p) = \tfrac{1}{3}\sum_{\Delta} B_\Delta(p)^\dagger B_\Delta(p) \ge 0$, so $v \in \ker M^{\mathrm{tet}}(p) = \ker M^\triangle(p)$ if and only if the Bloch 1-cochain $\omega(x, x+r) \coloneqq e^{i p\cdot x} v_r$ has zero discrete curl around every $K_3$ triangle $\Delta \subset D_4$. Now every orthogonal square $\{0, u, u+v, v\}$ ($u\cdot v = 0$) in $D_4$ is the equator of a regular octahedron whose apex $w \in \Phi$ (e.g., $w = (1,0,1,0)$ for $u=(1,1,0,0), v=(1,-1,0,0)$) connects to all four vertices by $D_4$ roots, partitioning the square into four $K_3$ triangles; likewise every $60^\circ$ rhombus and Petrie 4-cycle splits into two $K_3$ triangles. Thus the $K_3$ 2-skeleton of $D_4$ is simply connected ($\pi_1 = 0$), so any curl-free 1-cochain $\omega$ is exact: $\omega(x, x+r) = \psi(x+r) - \psi(x)$ for a scalar potential $\psi: D_4 \to \mathbb{C}$. For any $p \notin 2\pi D_4^*$, pick $r_0 \in \Phi$ with $e^{i p\cdot r_0} \neq 1$, set $\phi \coloneqq v_{r_0}/(e^{i p\cdot r_0}-1)$, and shift $w_r \coloneqq v_r - (e^{i p\cdot r}-1)\phi$ (removing the pure gauge mode). Then $w_{r_0} = 0$, so its potential $\tilde\psi$ satisfies $\tilde\psi(x+r_0) = \tilde\psi(x)$ for all $x \in D_4$, whereas Bloch periodicity gives $e^{i p\cdot r_0}(\tilde\psi(x+r)-\tilde\psi(x)) = \tilde\psi(x+r+r_0)-\tilde\psi(x+r_0) = \tilde\psi(x+r)-\tilde\psi(x)$, forcing $(e^{i p\cdot r_0}-1) w_r = 0$ and hence $w_r = 0$ for all $r \in \Phi$. Therefore $\dim\ker M^{\mathrm{tet}}(p) = 1$ (pure gauge mode only) and all $11$ non-gauge eigenvalues are strictly positive for every $p \notin 2\pi D_4^*$.
+
+(ii) By gauge covariance, $b_j^{(2)}(x)$ must be a linear $W(F_4)$-covariant contraction of $F_{\alpha\beta}(x)$ with $r_j$; since $F_{\alpha\beta}$ is antisymmetric and $r_j$ is a single vector, the only contraction $r_j^\alpha r_j^\beta F_{\alpha\beta}$ vanishes identically (confirmed directly by $\sum_{s: r_j\cdot s = 1} s = 4 r_j \parallel r_j$). At $O(a^3)$, $b_j^{(3)}(x)$ is a gauge-covariant linear contraction of the 3-tensor $D_\alpha F_{\beta\gamma}(x)$ with odd powers of $r_j$. Any $O(4)$-isotropic contraction reduces to $c\,r_j^\nu \sum_\mu D_\mu F_{\mu\nu}(x)$ (since the cubic isotropic contraction $r_j^\alpha r_j^\beta r_j^\gamma D_\alpha F_{\beta\gamma} \equiv 0$ by antisymmetry of $F_{\beta\gamma}$), which lies entirely in the $4$-dimensional acoustic subspace $\mathrm{Im}(S) = \ker(\Popt)$. The only potential optical contamination is the $B_4$-anisotropic cubic contraction $\sum_\mu (r_j^\mu)^2 r_j^\nu D_\mu F_{\mu\nu}$, whose coefficient is proportional to $c_{B_4}$ and therefore vanishes identically by the exact 4th-order $O(4)$ isotropy~\eqref{eq:4th-isotropy}! We independently verify $b^{(2)} = 0$, $b^{(3)} \neq 0$, and $\Popt b^{(3)} = 0$ identically on a completely generic $168$-parameter spatially varying $\su(2)$ 2-jet $A_\mu(x) = A_\mu^{(0)} + A_{\mu\alpha}^{(1)} x_\alpha + \tfrac{1}{2} A_{\mu\alpha\beta}^{(2)} x_\alpha x_\beta$ using exact degree-3 Picard--Dyson link parallel transport (Certificate~7).
+\end{proof}
+
+\paragraph{Exact Spatially Varying Non-Abelian Magnus 3-Gluon Test.}
+To eliminate any conceivable gap between constant non-Abelian fields and spatially varying Abelian fields (where mixed $\partial \cdot [A, A]$ terms could hypothetically shift $c_{F^3}^{\mathrm{comm}}$), Certificate~6 evaluates the exact degree-6 Picard--Dyson path-ordered link transporter~\eqref{eq:parallel-transport} on four linearly independent periodic spatially varying $\SU(2)$ gauge fields
+\begin{equation}
+A_\mu(x) = C_\mu + \cos(k\cdot x)\,B_\mu + \sin(k\cdot x)\,E_\mu \in \su(2)_{\mathbb{Q}},
+\end{equation}
+where both $\partial_\mu A_\nu$ and $[A_\mu, A_\nu]$ are simultaneously non-zero and all total divergences integrate to exact zero. Because $\mathcal{L}_6(k\cdot x)$ is a trigonometric polynomial of degree $\le 6$, its exact spatial average is computed with \emph{zero floating-point error} via 8-point exact circle quadrature over $\mathbb{Q}(\sqrt{2})$ (exploiting the Galois automorphism $\sqrt{2}\mapsto -\sqrt{2}$ to pair $\theta$ with $\theta+\pi$). Solving the $3\times 3$ rational system on the first three configurations recovers exact $(c_{B_4}, c_{\mathrm{EOM}}, c_{F^3}^{\mathrm{comm}}) = (-\tfrac{1}{24}, 0, 0)$ for $\mathbb{Z}^4$, $(0, -\tfrac{1}{72}, +\tfrac{1}{96})$ for $K_3$, and $(0, -\tfrac{1}{72}, 0)$ for $\Ptet$, with \emph{exact rational residual $0$} on the overdetermined fourth configuration. Certificate~5 independently confirms the exact same coefficients for $3\times 3$ anti-Hermitian $\SU(3)$ matrices.
+
+\section{Action Design Space: Negative Two-Cell Locus vs.\ OS-RP \texorpdfstring{$F^4$}{F4}-Isotropic Mixture}\label{sec:design-space}
+
+Combining our non-Abelian $O(a^2)$ classification with the constant-field Abelian $O(a^4)$ ($F^4$) analysis of~\cite{Eriksson2026Cycle1} reveals the complete geometry of the three-loop $(K_3, \square, \Ptet)$ action space on 4D $D_4$. Let $\Delta_{F^4}(\mathcal{C}) \coloneqq c_{\mathrm{adj}}(\mathcal{C}) - 2\,c_{S_4}(\mathcal{C})$ denote the exact $O(4)$-breaking quartic anisotropy defect of the constant-field expansion $Q_4(\mathcal{C})$ per site at unit edge length $a=1$ (which vanishes if and only if $Q_4$ is a pure polynomial in the $O(4)$ invariants $I_1 = \sum F_{\mu\nu}^2$ and the squared Pfaffian $I_2 = (\tfrac{1}{8}\varepsilon_{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma})^2$~\cite{Eriksson2026Cycle1}). Certificate~10 yields:
+\begin{equation}
+\Delta_{F^4}(K_3) = +\frac{1}{384},\qquad
+\Delta_{F^4}(\square) = -\frac{1}{16},\qquad
+\Delta_{F^4}(\Ptet) = -\frac{1}{64}.
+\end{equation}
+
+\begin{theorem}[Complete $(K_3, \square, \Ptet)$ Design-Space Dichotomy]\label{thm:design-space}
+\begin{enumerate}[label=(\roman*), leftmargin=1.8em]
+\item \textbf{(Planar Two-Cell Family $S_{K_3} + w_\square S_\square$.)} For $1 + 3 w_\square > 0$,
+\begin{equation}
+c_{F^3}^{\mathrm{comm}}(w_\square) = \frac{1 + 6 w_\square}{96\,(1 + 3 w_\square)},\qquad
+c_{\mathrm{EOM}}(w_\square) = -\frac{1 + 6 w_\square}{72\,(1 + 3 w_\square)}.
+\end{equation}
+Both $c_{F^3}^{\mathrm{comm}}$ and $c_{\mathrm{EOM}}$ vanish simultaneously if and only if $w_\square = -\tfrac{1}{6}$ (an exact tree-level \emph{off-shell} $O(a^2)$-improved action with zero rectangles that exhibits positive non-gauge spectrum on a 1,200-point 4D first-Brillouin-zone scan and along all high-symmetry lines in Figure~\ref{fig:bianchi-bz}b, but violates OS site-reflection positivity because $w_\square < 0$ reverses the sign of the $6$ $\theta_\mu$-symmetric straddling square cross-terms incident to $0$). At the positive $F^4$-isotropic point $w_\square = +\tfrac{1}{24}$~\cite{Eriksson2026Cycle1} (which is OS-RP via $\theta_\mu$-symmetric straddling squares), $c_{F^3}^{\mathrm{comm}}$ increases to $+\tfrac{5}{432} > \tfrac{1}{96}$.
+\item \textbf{(Unconditionally OS-RP Petrie Family $S_{K_3} + w_{\mathrm{tet}} S_{\mathrm{tet}}$, $w_{\mathrm{tet}} \ge 0$.)} Every action in this ray is strictly positive, unconditionally OS site-reflection positive, has exact propagator $M(p) = (1 + 3 w_{\mathrm{tet}})\,M^\triangle(p)$, and satisfies
+\begin{equation}
+c_{B_4} = 0,\qquad c_{\mathrm{EOM}} = -\frac{1}{72},\qquad c_{F^3}^{\mathrm{comm}}(w_{\mathrm{tet}}) = \frac{1}{96\,(1 + 3 w_{\mathrm{tet}})}.
+\end{equation}
+At the exact positive weight $w_{\mathrm{tet}}^* = +\tfrac{1}{6}$, the quartic anisotropy $\Delta_{F^4}(K_3) + w_{\mathrm{tet}}\,\Delta_{F^4}(\Ptet) = \tfrac{1 - 6 w_{\mathrm{tet}}}{384}$ vanishes identically, producing an \emph{unconditionally OS-RP}, exact $F^4$-isotropic action with reduced anomaly $c_{F^3}^{\mathrm{comm}}(\tfrac{1}{6}) = +\tfrac{1}{144}$. In the pure Petrie limit $w_{\mathrm{tet}} \to \infty$, $c_{F^3}^{\mathrm{comm}} \to 0$ identically.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of distinguished $D_4$ lattice Yang--Mills actions vs.\ $\mathbb{Z}^4$ Wilson and L\"uscher--Weisz.}
+\label{tab:design-space}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Lattice Action & Positive Weights? & Uncond.\ Site-RP? & $c_{B_4}$ & $c_{\mathrm{EOM}}$ & $c_{F^3}^{\mathrm{comm}}$ & $F^4$ Isotropic? \\
+\midrule
+$\mathbb{Z}^4$ Wilson ($1\times 1$) & Yes & Yes & $-\tfrac{1}{24}$ & $0$ & $0$ & No \\
+$\mathbb{Z}^4$ L\"uscher--Weisz ($1\times 1 + 1\times 2$) & No ($c_1=-\tfrac{1}{12}c_0$) & No & $0$ & $0$ & $0$ & No \\
+\midrule
+$D_4$ pure $K_3$ (Celmaster) & Yes & Yes & $0$ & $-\tfrac{1}{72}$ & $+\tfrac{1}{96}$ & No ($+\tfrac{1}{384}$) \\
+$D_4$ $K_3 + \tfrac{1}{24}\square$ (Cycle \#1~\cite{Eriksson2026Cycle1}) & Yes & Yes ($\theta$-sym.) & $0$ & $-\tfrac{5}{324}$ & $+\tfrac{5}{432}$ & \textbf{Yes} \\
+$D_4$ $K_3 - \tfrac{1}{6}\square$ (off-shell locus) & No & No ($w_\square < 0$) & $0$ & $\mathbf{0}$ & $\mathbf{0}$ & No \\
+$D_4$ $K_3 + \tfrac{1}{6}\Ptet$ (0-strad.\ $F^4$-iso) & \textbf{Yes} & \textbf{Yes (0-strad.)} & $0$ & $-\tfrac{1}{72}$ & $+\tfrac{1}{144}$ & \textbf{Yes} \\
+\textbf{$D_4$ pure $\Ptet$ (this work)} & \textbf{Yes} & \textbf{Yes (0-strad.)} & $\mathbf{0}$ & $-\tfrac{1}{72}$ & $\mathbf{0}$ & No ($-\tfrac{1}{64}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_positive_nogo_and_phase_diagram.pdf}
+\caption{(a) Exact rational curves $96\,c_{F^3}^{\mathrm{comm}}(w)$ for $K_3 + w_{\mathrm{sq}}\,\mathrm{sq}$ (trapped above $+1$ for all $w_{\mathrm{sq}} \ge 0$ and vanishing only at the negative non-RP point $w_{\mathrm{sq}} = -1/6$) versus the unconditionally OS-RP interpolation $K_3 + w_{\mathrm{tet}}\Ptet$, which passes through the exact $F^4$-isotropic point $w_{\mathrm{tet}}^* = +1/6$ ($c_{F^3}^{\mathrm{comm}} = 1/144$) and converges monotonically to $c_{F^3}^{\mathrm{comm}} = 0$ at pure $\Ptet$. (b) Convex hull of positive $(K_3, \mathrm{sq}, \Ptet)$ mixtures in the $(96\,c_{F^3}^{\mathrm{comm}}, 384\,\Delta_{F^4}/c_4)$ plane, showing pure $\Ptet$ as the unique unconditionally OS-RP vertex with $c_{F^3}^{\mathrm{comm}} = 0$.}
+\label{fig:phase-diagram}
+\end{figure}
+
+\section{Machine Verification: Kernel-Checked Lean 4.36.0 and Zero-Float Python Suite}\label{sec:verification}
+
+Every combinatorial, algebraic, and symbolic theorem in this paper is independently machine-verified without floating-point approximation in the companion MIT repository (\url{https://github.com/lluiseriksson/d4-petrie-ym-symanzik-action}):
+
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.35em]
+\item \textbf{Standalone Lean~4.36.0 Formalization (\texttt{D4PetrieSymanzikAction.lean}).} Compiled cleanly under \texttt{lean -DwarningAsError=true} with \textbf{13/13 proved theorems}, \textbf{0 \texttt{sorry}}, \textbf{0 warnings}, and \textbf{zero \texttt{native\_decide}} (pure kernel \texttt{decide}, \texttt{grind}, and \texttt{omega}). The \texttt{\#print axioms} audit confirms strictly standard axioms (\texttt{[propext, Classical.choice, Quot.sound]}), with zero \texttt{Lean.ofReduceBool} and zero \texttt{Lean.trustCompiler}. File SHA-256:
+\begin{center}\footnotesize\texttt{LEAN\_SHA256 = b3e336cb1f3bb9cb4979db05e672c2ec9147c04d56748450c040056f43b18916}\end{center}
+Ten theorems are direct kernel derivations from the $D_4$ root system and $\su(2)$ algebra: (1)~$D_4$ root shells $(1,8,6,8,1)$; (2)~exhaustive classification of all $2{,}256$ ordered simple length-4 cycles into four $W(F_4) = \mathrm{Aut}(D_4)$ orbits and zero-straddling span uniqueness; (3)~$96$ regular tetrahedra at $0$ and exact multiplicity $3$ per $K_3$ triangle; (4)~$S_3$-triality democracy $(96,96,96)$; (5)~tetrahedral Abelian Bianchi identity; (6)~exact non-Abelian spherical Bianchi $O(a^6)$ defect in $\su(2)$; (7)~exact $12\times 12$ integer optical mass matrix $144\,I_{12} - 24\,S S^T$; (8)~exact 4th-order $O(4)$ root-shell isotropy; (9)~exact link-to-Petrie incidence ($24$ Petrie loops per undirected $D_4$ link); and (10)~exact origin-straddling counts ($6$ squares, $24$ rhombuses, $24$ skew chairs, $0$ Petrie) and $\theta_0$-symmetry/asymmetry trichotomy (\texttt{d4\_straddling\_and\_\allowbreak theta0\_symmetry\_exact}). Three additional \texttt{omega} theorems check the integer-cleared rational algebra of the No-Go bound and the loci $w_\square = -\tfrac{1}{6}$ and $w_{\mathrm{tet}}^* = +\tfrac{1}{6}$ given the Symanzik ratios certified in Python.
+
+\item \textbf{AST-Audited Zero-Float Verifier (\texttt{verify\_zero\_float.py} + \texttt{pytest}).} Audited by an AST test rejecting any \texttt{float} literal or floating-point library (\texttt{float}, \texttt{numpy}, \texttt{scipy}). All 10 exact certificates pass over $\mathbb{Z}$, $\mathbb{Q}$, $\mathbb{Q}(\sqrt{2})$, $\mathbb{Q}(i)$, and exact SymPy, including exact origin-straddling counts and the $O(\beta)$ $60^\circ$-rhombus OS-RP counterexample (Cert~2), 4-configuration overdetermined $3\times 3$ matrix-trace solves with zero 4th-config residual for $\SU(2)$ all-orbit traces (Cert~4), $\SU(3)$ universality (Cert~5), and 6-link planar $1\times 2$ rectangles and simple 6-vertex $A_2$ hexagons (Cert~9), 4-configuration spatially varying Picard--Dyson Magnus 3-gluon backgrounds (Cert~6), 168-parameter generic non-Abelian 2-jet optical decoupling $\Popt b^{(3)} = 0$ (Cert~7), exact Pythagorean-rational all-orders $M^{\mathrm{tet}}(p) = 3 M^\triangle(p)$ over $\mathbb{Q}(i)$ (Cert~8), and exact $F^4$ isotropy at $w_{\mathrm{tet}}^* = \tfrac{1}{6}$ (Cert~10). Deterministic certificate digest:
+\begin{center}\footnotesize\texttt{CERT\_SHA256 = aed323e5ccd53bd60876b1bc9d80915dadda76c13e0148c8e058bb89850630c5}\end{center}
+\end{enumerate}
+
+\section{Epistemic Scope, Practical Trade-Offs, and Open Questions}\label{sec:scope}
+
+To maintain strict scientific calibration, we highlight three explicit boundaries of our results:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.3em]
+\item \textbf{Classical Tree-Level $O(a^2)$ vs.\ Quantum 1-Loop $O(g^2 a^2)$ Improvement.} Theorem~\ref{thm:petrie-bianchi} establishes exact \emph{tree-level} ($O(g^0 a^2)$) non-Abelian on-shell Symanzik improvement of $\Ptet$. At 1-loop order in weak-coupling perturbation theory, radiative corrections will generally induce $O(g^2 a^2)$ shifts to $c_{F^3}(g^2)$ and $c_{B_4}(g^2)$ (just as in the L\"uscher--Weisz action on $\mathbb{Z}^4$~\cite{LuscherWeisz1985b}). Computing the 1-loop $\Lambda$-parameter ratio $\Lambda_{D_4,\mathrm{tet}} / \Lambda_{\overline{\mathrm{MS}}}$ and radiative $O(g^2 a^2)$ Symanzik coefficients of $\Ptet$ is an open perturbative calculation.
+\item \textbf{Computational Cost per Link Update.} While $\Ptet$ eliminates all 6-link rectangles and negative weights, each undirected $D_4$ link participates in $24$ Petrie 4-cycles (each requiring a 3-link staple), compared to $8$ triangles ($2$-link staples) for Celmaster's $K_3$ action and $6$ squares ($3$-link staples) for $\mathbb{Z}^4$ Wilson. Because $\Ptet$ is strictly positive and has $\max\Delta x_\mu = 1$, standard heat-bath and over-relaxation algorithms remain directly applicable on $D_4$ without the non-local sign/stability complications of negative rectangular couplings.
+\item \textbf{Relation to Constructive 4D Yang--Mills.} This paper does \emph{not} prove continuum existence or the mass gap of 4D Yang--Mills theory~\cite{Chatterjee2019,CaoParkSheffield2024}. Rather, by supplying the unique strictly positive, unconditionally OS site-reflection positive, single-loop 4D lattice action that eliminates \emph{both} hypercubic rotational breaking ($c_{B_4} = 0$) and tree-level physical $\Tr(F^3)$ artifacts ($c_{F^3} = 0$) without negative couplings or doublers, $\Ptet$ provides an exceptionally clean bare starting action for both Balaban-style constructive RG analysis on $D_4$ and precision numerical lattice QCD simulations.
+\end{enumerate}
+
+\begin{thebibliography}{99}
+
+\bibitem{Wilson1974}
+K.~G.~Wilson,
+\emph{Confinement of quarks},
+Phys.\ Rev.\ D \textbf{10} (1974), 2445--2459.
+
+\bibitem{OsterwalderSeiler1978}
+K.~Osterwalder and E.~Seiler,
+\emph{Gauge field theories on a lattice},
+Ann.\ Phys.\ \textbf{110} (1978), 440--471.
+
+\bibitem{Seiler1982}
+E.~Seiler,
+\emph{Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics},
+Lecture Notes in Physics \textbf{159}, Springer, Berlin, 1982.
+
+\bibitem{Symanzik1983}
+K.~Symanzik,
+\emph{Continuum limit and improved action in lattice theories. I.\ Principles and $\phi^4$ theory},
+Nucl.\ Phys.\ B \textbf{226} (1983), 187--204.
+
+\bibitem{Weisz1983}
+P.~Weisz,
+\emph{Continuum limit improved lattice action for pure Yang--Mills theory (I)},
+Nucl.\ Phys.\ B \textbf{212} (1983), 1--17.
+
+\bibitem{LuscherWeisz1985a}
+M.~L\"uscher and P.~Weisz,
+\emph{On-shell improved lattice gauge theories},
+Commun.\ Math.\ Phys.\ \textbf{97} (1985), 59--77; Erratum \textbf{98} (1985), 433.
+
+\bibitem{LuscherWeisz1985b}
+M.~L\"uscher and P.~Weisz,
+\emph{Computation of the action for on-shell improved lattice gauge theories at weak coupling},
+Phys.\ Lett.\ B \textbf{158} (1985), 250--254.
+
+\bibitem{Celmaster1982}
+W.~Celmaster,
+\emph{Gauge theories on the body-centered hypercubic lattice},
+Phys.\ Rev.\ D \textbf{26} (1982), 2955--2962.
+
+\bibitem{Celmaster1984}
+W.~Celmaster,
+\emph{Average plaquette of $\SU(2)$ gauge theory on a body-centered hypercubic lattice},
+Phys.\ Rev.\ Lett.\ \textbf{52} (1984), 403--406.
+
+\bibitem{CelmasterMoriarty1987}
+W.~Celmaster and K.~J.~M.~Moriarty,
+\emph{Monte Carlo simulation of $\SU(3)$ lattice gauge theory on the body-centered hypercubic lattice},
+Phys.\ Rev.\ D \textbf{36} (1987), 1947--1951.
+
+\bibitem{Neuberger1987}
+H.~Neuberger,
+\emph{Better ways to measure $f_\pi$ in the linear $\sigma$ model},
+Phys.\ Lett.\ B \textbf{199} (1987), 536--540.
+
+\bibitem{Neuberger1990}
+H.~Neuberger,
+\emph{Lattice Higgs and Yukawa models},
+Nucl.\ Phys.\ B (Proc.\ Suppl.) \textbf{17} (1990), 17--36.
+
+\bibitem{Balaban1984}
+T.~Balaban,
+\emph{Propagators and renormalization transformations for lattice gauge theories. I},
+Commun.\ Math.\ Phys.\ \textbf{95} (1984), 17--40.
+
+\bibitem{Balaban1989}
+T.~Balaban,
+\emph{Large field renormalization. II.\ Localization, exponentiation, and bounds for the $\mathbf{R}$ operation},
+Commun.\ Math.\ Phys.\ \textbf{122} (1989), 355--392.
+
+\bibitem{MagnenRivasseauSeneor1993}
+J.~Magnen, V.~Rivasseau, and R.~S\'en\'eor,
+\emph{Construction of $\mathrm{YM}_4$ with an infrared cutoff},
+Commun.\ Math.\ Phys.\ \textbf{155} (1993), 325--383.
+
+\bibitem{Chatterjee2019}
+S.~Chatterjee,
+\emph{Yang--Mills for probabilists},
+in \emph{Probability and Analysis in Interacting Physical Systems}, Springer Proc.\ Math.\ Stat.\ \textbf{283} (2019), 1--16.
+
+\bibitem{CaoParkSheffield2024}
+S.~Cao, M.~Park, and S.~Sheffield,
+\emph{Random surfaces and lattice Yang--Mills},
+arXiv:2307.06790 (2023/2024).
+
+\bibitem{Eriksson2026Cycle1}
+L.~Eriksson,
+\emph{The $S_3$-Triality Square--Triangle Duality, Positive-Weight $F^4$ Isotropy, and Optical-Mode Kinematics in 4D $D_4$ Lattice Yang--Mills},
+AIRR.SCIENCE Record \texttt{ARR-2026-4QXBFER5338X7V5N} (v1, December 2026),
+\url{https://airr.science/papers/ARR-2026-4QXBFER5338X7V5N/}.
+
+\end{thebibliography}
+
+\end{document}
